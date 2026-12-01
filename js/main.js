@@ -25,8 +25,10 @@ function openMenu() {
     navbar.classList.add("active");
 
     menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation");
 
-    menuToggle.textContent = "✕";
+
+    menuToggle.textContent = "☰";
 
 }
 
@@ -120,37 +122,38 @@ if (yearElement) {
 
 const sections = document.querySelectorAll("main section");
 
-function updateActiveNavigation() {
+const observerOptions = {
+    root: null,
+    rootMargin: "-20% 0px -65% 0px",
+    threshold: 0
+};
 
-    let currentSection = "";
+const sectionObserver = new IntersectionObserver((entries) => {
 
-    sections.forEach(section => {
+    entries.forEach(entry => {
 
-        const sectionTop = section.offsetTop - 120;
+        if (entry.isIntersecting) {
 
-        if (window.scrollY >= sectionTop) {
+            const currentSection = entry.target.id;
 
-            currentSection = section.getAttribute("id");
+            navLinks.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === `#${currentSection}`) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
 
         }
 
     });
 
-    navLinks.forEach(link => {
+}, observerOptions);
 
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === `#${currentSection}`) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-}
-
-
-window.addEventListener("scroll", updateActiveNavigation);
-
-window.addEventListener("load", updateActiveNavigation);
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
