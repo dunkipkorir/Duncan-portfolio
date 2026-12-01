@@ -20,6 +20,21 @@ It brings together my technical background, selected projects, education, and pr
 - Contact and social profile links.
 - Consistent visual identity and navigation.
 
+  ---
+
+## 📸 Website Preview
+
+### Homepage
+![Portfolio Homepage](screenshots/hero.png)
+
+### Selected Projects
+![Portfolio Projects](screenshots/projects.png)
+
+### Contact Section
+![Portfolio Contact](screenshots/contact.png)
+
+---
+
 ## Technologies Used
 
 | Technology | Purpose |
