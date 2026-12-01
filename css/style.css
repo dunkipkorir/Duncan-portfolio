@@ -1,0 +1,1210 @@
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+    --primary: #124734;
+    --primary-dark: #0b3023;
+    --secondary: #222222;
+    --accent: #C89C2B;
+
+    --white: #ffffff;
+    --light: #f5f7f5;
+    --muted: #68736c;
+    --border: #e2e8e3;
+
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --container-width: 1150px;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--secondary);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.section-heading>p:last-child {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   4. HEADER & NAVIGATION
+========================================= */
+
+.header {
+    height: 80px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.header-btn {
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.header-btn:hover {
+    background: var(--primary-dark);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* =========================================
+   6. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 600px;
+    padding-top: 30px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #f2f6f3, #ffffff);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.intro {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 {
+    color: var(--primary);
+    font-size: clamp(2.8rem, 4.4vw, 4.3rem);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero-text h1 span {
+    display: block;
+    color: var(--secondary);
+}
+
+.hero-description {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.hero-location {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #319765;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* =========================================
+   7. PROFILE SHOWCASE
+========================================= */
+
+.profile-showcase {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* PROFILE IMAGE */
+
+.profile-image-wrapper {
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    background: var(--light);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* PROFILE INFORMATION */
+
+.profile-caption {
+    padding: 22px 25px 15px;
+}
+
+.profile-label {
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.profile-caption h2 {
+    color: var(--primary);
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.profile-caption p:last-child {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 0;
+}
+
+/* EXPERTISE PANEL */
+
+.expertise-panel {
+    display: grid;
+    gap: 12px;
+    padding: 18px 25px;
+    border-top: 1px solid var(--border);
+}
+
+.expertise-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.expertise-item strong {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+}
+
+.expertise-item span {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* PROFESSIONAL LINKS */
+
+.profile-links {
+    padding: 15px 25px 22px;
+}
+
+.profile-links a {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.profile-links a:hover {
+    color: var(--accent);
+}
+
+/* =========================================
+   8. ABOUT SECTION
+========================================= */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-text h3 {
+    color: var(--primary);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.highlight-item {
+    background: var(--light);
+    border: 1px solid var(--border);
+    padding: 25px 15px;
+    border-radius: 6px;
+}
+
+.highlight-item h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+.highlight-item p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* =========================================
+   9. SERVICES SECTION
+========================================= */
+
+.services {
+    background: var(--light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 28px 22px;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+
+.service-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   10. SKILLS SECTION
+========================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-group {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.skill-group h3 {
+    color: var(--primary);
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+.skill-group li {
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-group li:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   11. PROJECTS SECTION
+========================================= */
+
+.projects {
+    background: var(--light);
+}
+
+/* PROJECT GRID */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* PROJECT IMAGE CONTAINER */
+
+.project-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+
+    background: linear-gradient(135deg,
+            var(--primary),
+            #527b62);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PROJECT SCREENSHOTS */
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.4s ease;
+}
+
+/* IMAGE HOVER EFFECT */
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+/* PROJECT NUMBER PLACEHOLDER */
+
+.project-image span {
+    font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+/* PROJECT INFORMATION */
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+/* PROJECT TECHNOLOGY TAGS */
+
+.project-tags {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* TECHNOVATE PROJECT LOGO */
+
+.technovate-project-image {
+    background: #071522;
+    padding: 12px;
+}
+
+.technovate-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: var(--accent);
+}
+/* =========================================
+   12. EDUCATION SECTION
+========================================= */
+
+.education-card {
+    border-left: 4px solid var(--primary);
+    background: var(--light);
+    padding: 35px;
+}
+
+.education-period {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.education-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.education-card h4 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.education-card>p:not(.education-period) {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.coursework {
+    margin-top: 30px;
+}
+
+.coursework-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.coursework-grid span {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 8px 13px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   13. TECHNOVATE SECTION
+========================================= */
+
+.technovate {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.technovate-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.technovate h2 {
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.technovate p:not(.section-label) {
+    color: #d2ded7;
+    max-width: 650px;
+}
+
+.technovate .btn {
+    margin-top: 15px;
+    background: var(--accent);
+    color: var(--secondary);
+}
+
+.technovate-mark {
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.technovate-mark span {
+    display: block;
+    color: var(--accent);
+    font-size: 1rem;
+    letter-spacing: 7px;
+}
+
+
+/* =========================================
+   14. CONTACT SECTION
+========================================= */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-details {
+    max-width: 700px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 7px;
+}
+
+.contact-details p {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 0.9rem;
+}
+
+.contact-details p:last-child {
+    border-bottom: none;
+}
+
+.contact-details strong {
+    color: var(--primary);
+    display: inline-block;
+    min-width: 90px;
+}
+
+.contact-details a {
+    color: var(--muted);
+}
+
+.contact-details a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   15. FOOTER
+========================================= */
+
+.footer {
+    background: var(--primary-dark);
+    color: #c6d3cb;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+.technovate-logo {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    margin: auto;
+}
+
+/* =========================================
+   16. RESPONSIVE DESIGN
+========================================= */
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 1000px) {
+
+    .hero-content {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 35px;
+    }
+
+    .services-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
+    }
+
+    .header-btn {
+        padding: 9px 15px;
+    }
+
+}
+
+
+/* =========================================
+   TABLETS AND MOBILE DEVICES
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* GENERAL LAYOUT */
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+
+    /* HEADER AND NAVIGATION */
+
+    .header-btn {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        z-index: 1000;
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5%;
+    }
+
+    .nav-links li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+
+    .nav-links a {
+        display: block;
+        font-size: 0.9rem;
+    }
+
+    .nav-links a.active {
+        color: var(--accent);
+    }
+
+
+    /* HERO SECTION */
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(2.3rem, 7vw, 3.2rem);
+    }
+
+    .hero-description {
+        font-size: 0.92rem;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+
+    /* PROFILE SHOWCASE */
+
+    .profile-showcase {
+        width: 100%;
+    }
+
+    .profile-image-wrapper {
+        width: 100%;
+    }
+
+    .profile-image {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+
+    /* ABOUT SECTION */
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-highlights {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* SERVICES AND SKILLS */
+
+    .services-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* PROJECTS */
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .project-image {
+        height: 230px;
+    }
+
+    .project-info {
+        padding: 22px;
+    }
+
+
+    /* EDUCATION */
+
+    .education-card {
+        padding: 25px;
+    }
+
+    .coursework-grid {
+        gap: 8px;
+    }
+
+
+    /* TECHNOVATE */
+
+    .technovate-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .technovate-mark {
+        font-size: 2.2rem;
+    }
+
+
+    /* CONTACT */
+
+    .contact-details {
+        width: 100%;
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* GENERAL LAYOUT */
+
+    .container {
+        width: 92%;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+
+    /* TYPOGRAPHY */
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2.3rem;
+    }
+
+    .intro {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+
+    /* HERO BUTTONS */
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    /* PROFILE */
+
+    .profile-caption h2 {
+        font-size: 1.25rem;
+    }
+
+    .expertise-panel {
+        padding: 15px;
+    }
+
+    .expertise-item {
+        gap: 10px;
+    }
+
+
+    /* ABOUT */
+
+    .about-highlights {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .highlight-item {
+        padding: 18px 12px;
+    }
+
+
+    /* SERVICES AND SKILLS */
+
+    .services-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* PROJECTS */
+
+    .project-image {
+        height: 200px;
+    }
+
+    .project-info {
+        padding: 20px;
+    }
+
+    .project-info h3 {
+        font-size: 1.1rem;
+    }
+
+
+    /* EDUCATION */
+
+    .education-card {
+        padding: 20px;
+    }
+
+    .coursework-grid span {
+        font-size: 0.7rem;
+        padding: 7px 10px;
+    }
+
+
+    /* TECHNOVATE */
+
+    .technovate-mark {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .technovate-mark span {
+        font-size: 0.85rem;
+        letter-spacing: 5px;
+    }
+
+
+    /* CONTACT */
+
+    .contact-details {
+        padding: 18px;
+    }
+
+    .contact-details p {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-details strong {
+        min-width: auto;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding: 22px 0;
+        font-size: 0.72rem;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .about-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 175px;
+    }
+
+    .technovate-mark {
+        font-size: 1.5rem;
+    }
+
+}
